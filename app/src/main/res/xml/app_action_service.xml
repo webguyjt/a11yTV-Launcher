@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A11yTV app actions: presses Force stop / Clear cache / Clear data on the system
-     App info screen when A11yTV asks it to. It ignores everything else. -->
+<!-- a11yTV app actions: presses Force stop / Clear cache / Clear data on the system
+     App info screen when a11yTV asks it to. It ignores everything else. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/automation_service_description"
     android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"

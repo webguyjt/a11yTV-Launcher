@@ -28,7 +28,7 @@ class NotificationsUi(
     val show: Boolean,
     val accessGranted: Boolean,
     val items: List<TvNotification>,
-    /** The app's name as A11yTV shows it (custom names included). */
+    /** The app's name as a11yTV shows it (custom names included). */
     val labelFor: (TvNotification) -> String,
     val onOpen: (TvNotification) -> Unit,
     val onOptions: (TvNotification) -> Unit,
@@ -46,7 +46,7 @@ fun NotificationsContent(ui: NotificationsUi, maxItems: Int, modifier: Modifier 
     val count = ui.items.size
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         when {
-            !ui.accessGranted -> InfoText("Notification access is off. You can turn it on in A11yTV settings.")
+            !ui.accessGranted -> InfoText("Notification access is off. You can turn it on in a11yTV settings.")
             count == 0 -> InfoText("No notifications")
             else -> {
                 ui.items.take(maxItems).forEach { NotificationTile(it, ui, Modifier.fillMaxWidth()) }
@@ -118,7 +118,7 @@ fun AllNotificationsDialog(
     ChunkyDialog(title = "Notifications", onDismiss = onClose) {
         if (!ui.accessGranted || ui.items.isEmpty()) {
             InfoText(
-                if (!ui.accessGranted) "Notification access is off. You can turn it on in A11yTV settings."
+                if (!ui.accessGranted) "Notification access is off. You can turn it on in a11yTV settings."
                 else "No notifications"
             )
             TextButton("Close", onClick = onClose, modifier = Modifier.focusRequester(first))

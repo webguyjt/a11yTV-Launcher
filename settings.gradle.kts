@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "A11yTV"
+rootProject.name = "a11yTV-Launcher"
 include(":app")

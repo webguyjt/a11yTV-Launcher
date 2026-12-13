@@ -57,18 +57,18 @@ import com.shiftout.a11ytv.ui.settings.ThemeChooser
 import com.shiftout.a11ytv.ui.settings.SettingsActions
 
 private enum class Step(val title: String) {
-    WELCOME("Welcome to A11yTV"),
+    WELCOME("Welcome to a11yTV Launcher"),
     THEME("Colour theme"),
     TEXT_SIZE("Text size"),
     LAYOUT("Layout"),
     APP_TILES("App tiles"),
     APP_ACTIONS("App actions"),
     NOTIFICATIONS("Notifications"),
-    HOME("Make A11yTV your Home screen"),
+    HOME("Make a11yTV your Home screen"),
     DONE("You're all set"),
 }
 
-/** What the permission steps show as On/Off. Re-checked each time A11yTV comes back to the front. */
+/** What the permission steps show as On/Off. Re-checked each time a11yTV comes back to the front. */
 class OnboardingStatus(
     val automationEnabled: Boolean,
     val notificationAccess: Boolean,
@@ -159,7 +159,7 @@ fun OnboardingScreen(
                 TextButton(
                     text = when {
                         step == Step.WELCOME -> "Get started"
-                        step == Step.DONE -> "Start using A11yTV"
+                        step == Step.DONE -> "Start using a11yTV"
                         granted == false -> "Skip for now"
                         else -> "Next"
                     },
@@ -185,12 +185,12 @@ private fun ColumnScope.StepContent(
     when (step) {
         Step.WELCOME -> {
             HelpText(
-                "A11yTV is a home screen built to be easy to see and easy to use with the remote. " +
+                "a11yTV Launcher is a home screen built to be easy to see and easy to use with the remote. " +
                     "This setup takes a few minutes: you'll pick colours, text size and layout, then turn on " +
                     "a few permissions so everything works.",
                 settings,
             )
-            HelpText("You can change all of this later in A11yTV settings, and run this setup again from there.", settings)
+            HelpText("You can change all of this later in a11yTV settings, and run this setup again from there.", settings)
         }
 
         Step.THEME -> {
@@ -301,23 +301,23 @@ private fun ColumnScope.StepContent(
         // focus moves, so text after the last button could never be scrolled into view.
         Step.APP_ACTIONS -> {
             HelpText(
-                "To let A11yTV force stop apps and clear their cache or data, turn on " +
-                    "A11yTV app actions in the TV's Accessibility settings. It only acts when you pick one of those options.",
+                "To let a11yTV force stop apps and clear their cache or data, turn on " +
+                    "a11yTV app actions in the TV's Accessibility settings. It only acts when you pick one of those options.",
                 settings,
             )
-            StatusLine(status.automationEnabled, "A11yTV app actions is on", "A11yTV app actions is off", settings)
+            StatusLine(status.automationEnabled, "a11yTV app actions is on", "a11yTV app actions is off", settings)
             if (!status.automationEnabled) {
-                HelpText("Find A11yTV app actions, turn it on, then press Back to return here.", settings)
+                HelpText("Find a11yTV app actions, turn it on, then press Back to return here.", settings)
                 TextButton("Open Accessibility settings", onClick = a.onOpenAccessibilitySettings, modifier = focusMod)
             }
         }
 
         Step.NOTIFICATIONS -> {
-            HelpText("A11yTV can show your notifications next to the clock. It needs Notification access to read them.", settings)
+            HelpText("a11yTV can show your notifications next to the clock. It needs Notification access to read them.", settings)
             StatusLine(status.notificationAccess, "Notification access is on", "Notification access is off", settings)
             if (!status.notificationAccess) {
                 HelpText(
-                    "Turn on A11yTV notifications, then press Back. If your TV doesn't have that screen, " +
+                    "Turn on a11yTV notifications, then press Back. If your TV doesn't have that screen, " +
                         "it can be turned on once from a computer:",
                     settings,
                 )
@@ -333,7 +333,7 @@ private fun ColumnScope.StepContent(
 
         Step.HOME -> {
             // Kept short so it all fits without scrolling (the heading already says what this is).
-            StatusLine(status.isDefaultHome, "A11yTV is your Home screen", "A11yTV isn't your Home screen yet", settings)
+            StatusLine(status.isDefaultHome, "a11yTV is your Home screen", "a11yTV isn't your Home screen yet", settings)
             if (!status.isDefaultHome) {
                 HelpText(
                     "Most Google TV models don't have a Home setting. If the button below doesn't work, " +
@@ -346,10 +346,10 @@ private fun ColumnScope.StepContent(
         }
 
         Step.DONE -> {
-            HelpText("A11yTV is ready. A few things to remember:", settings)
+            HelpText("a11yTV is ready. A few things to remember:", settings)
             HelpText("• Hold OK on an app for its options: rename, move, group, and more.", settings)
             HelpText("• Press OK on a group's name to open or close it.", settings)
-            HelpText("• Everything you just chose is in A11yTV settings, under Settings next to the clock.", settings)
+            HelpText("• Everything you just chose is in a11yTV settings, under Settings next to the clock.", settings)
         }
     }
 }

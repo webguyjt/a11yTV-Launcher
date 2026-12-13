@@ -80,7 +80,7 @@ class InfoPanelUi(
 /**
  * Notifications, Settings and Internet. Each opens and closes; all start closed, and
  * close again when you press Home. Notifications is left out if it's turned off in
- * A11yTV settings.
+ * a11yTV settings.
  * (With the clock at the top or bottom, an icon row replaces these: see [IconStrip].)
  */
 @Composable
@@ -136,7 +136,7 @@ private class Section(
     val content: @Composable (Modifier) -> Unit,
 )
 
-/** Opens the Google TV Settings app (not A11yTV's own settings). */
+/** Opens the Google TV Settings app (not a11yTV's own settings). */
 @Composable
 fun TvSettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier, fillWidth: Boolean = false) {
     val settings = LocalLauncherSettings.current
@@ -157,7 +157,7 @@ fun TvSettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier, fillWid
     }
 }
 
-/** A11yTV's own settings. */
+/** a11yTV's own settings. */
 @Composable
 fun LauncherSettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier, fillWidth: Boolean = false) {
     val settings = LocalLauncherSettings.current
@@ -173,7 +173,7 @@ fun LauncherSettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier, f
         ) {
             PanelIcon(Icons.Filled.Settings, LocalContentColor.current)
             Spacer(Modifier.width(16.dp))
-            Text("A11yTV settings", fontSize = settings.textSize.body, fontWeight = FontWeight.Bold)
+            Text("a11yTV settings", fontSize = settings.textSize.body, fontWeight = FontWeight.Bold)
         }
     }
 }

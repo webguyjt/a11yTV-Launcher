@@ -7,8 +7,8 @@ import android.service.notification.StatusBarNotification
 import androidx.core.os.BundleCompat
 
 /**
- * "A11yTV notifications". Keeps [NotificationCenter] up to date with what's on the TV.
- * Skips A11yTV's own notifications, group summaries, and anything with no title or text.
+ * "a11yTV notifications". Keeps [NotificationCenter] up to date with what's on the TV.
+ * Skips a11yTV's own notifications, group summaries, and anything with no title or text.
  */
 class NotificationService : NotificationListenerService() {
 
@@ -49,7 +49,7 @@ class NotificationService : NotificationListenerService() {
         val text = (extras.getCharSequence(Notification.EXTRA_BIG_TEXT)
             ?: extras.getCharSequence(Notification.EXTRA_TEXT))?.toString().orEmpty()
         // The system attaches the posting app's info, which avoids package-visibility limits.
-        // (The UI prefers A11yTV's own name for the app, including renames, when it has one.)
+        // (The UI prefers a11yTV's own name for the app, including renames, when it has one.)
         val appLabel = runCatching {
             BundleCompat.getParcelable(extras, "android.appInfo", ApplicationInfo::class.java)
                 ?.loadLabel(packageManager)?.toString()

@@ -89,7 +89,7 @@ class SettingsActions(
     val onDone: () -> Unit,
 )
 
-/** The sections of A11yTV settings. Each opens and closes; all start closed. */
+/** The sections of a11yTV settings. Each opens and closes; all start closed. */
 private enum class SettingsSection(val title: String) {
     LAYOUT("Layout"),
     LOOK("Look"),
@@ -140,7 +140,7 @@ fun SettingsScreen(
         }
         SettingsSection.GROUPS -> layout.groups.size.let { if (it == 1) "1 group" else "$it groups" }
         SettingsSection.MENU -> "${layout.menu.count { it.enabled }} of ${layout.menu.size} options shown"
-        SettingsSection.APP_ACTIONS -> if (automationEnabled) "A11yTV app actions is on" else "A11yTV app actions is off"
+        SettingsSection.APP_ACTIONS -> if (automationEnabled) "a11yTV app actions is on" else "a11yTV app actions is off"
         SettingsSection.NOTIFICATIONS -> when {
             !settings.showNotifications -> "Hidden from the home screen"
             notificationAccess -> "Shown, access is on"
@@ -174,7 +174,7 @@ fun SettingsScreen(
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "A11yTV settings",
+                text = "a11yTV settings",
                 color = p.onTile,
                 fontSize = settings.textSize.heading,
                 fontWeight = FontWeight.Bold,
@@ -236,7 +236,7 @@ fun SettingsScreen(
                         if (settings.columns > fit) {
                             item(key = "columnsHelp") {
                                 HelpText(
-                                    "At ${settings.textSize.label} text, up to $fit columns fit, so A11yTV shows $fit. " +
+                                    "At ${settings.textSize.label} text, up to $fit columns fit, so a11yTV shows $fit. " +
                                         "Pick a smaller text size to get more.",
                                     settings,
                                 )
@@ -349,7 +349,7 @@ fun SettingsScreen(
                 item {
                     HelpText(
                         "Hold OK on an app to open its menu. Choose what's in it and in what order. " +
-                            "Force stop, Clear cache and Clear data use A11yTV app actions (below).",
+                            "Force stop, Clear cache and Clear data use a11yTV app actions (below).",
                         settings,
                     )
                 }
@@ -367,11 +367,11 @@ fun SettingsScreen(
                 item {
                     HelpText(
                         if (automationEnabled) {
-                            "A11yTV app actions is on. Force stop, Clear cache and Clear data happen " +
-                                "automatically: A11yTV opens App info, presses the button and OK, then brings you back."
+                            "a11yTV app actions is on. Force stop, Clear cache and Clear data happen " +
+                                "automatically: a11yTV opens App info, presses the button and OK, then brings you back."
                         } else {
-                            "A11yTV app actions is off. Force stop, Clear cache and Clear data will open App info " +
-                                "and you press the button yourself. To automate them, turn on A11yTV app actions " +
+                            "a11yTV app actions is off. Force stop, Clear cache and Clear data will open App info " +
+                                "and you press the button yourself. To automate them, turn on a11yTV app actions " +
                                 "in Accessibility settings."
                         },
                         settings,
@@ -397,8 +397,8 @@ fun SettingsScreen(
                             "Notification access is on. Notifications are in their own section under the clock. " +
                                 "Press OK to open one; hold OK to dismiss it."
                         } else {
-                            "Notification access is off, so A11yTV can't show notifications. Turn on " +
-                                "A11yTV notifications under Notification access. Some Google TV versions hide " +
+                            "Notification access is off, so a11yTV can't show notifications. Turn on " +
+                                "a11yTV notifications under Notification access. Some Google TV versions hide " +
                                 "that screen; it can then be turned on over ADB."
                         },
                         settings,

@@ -32,7 +32,7 @@ class AppRepository(context: Context) {
 
     private val appContext = context.applicationContext
 
-    /** Every app with a TV launcher entry, minus A11yTV itself, sorted by name. */
+    /** Every app with a TV launcher entry, minus a11yTV itself, sorted by name. */
     suspend fun loadApps(): List<LaunchableApp> = withContext(Dispatchers.IO) {
         val pm = appContext.packageManager
         queryLeanbackActivities(pm)
@@ -83,11 +83,11 @@ class AppRepository(context: Context) {
         Intent(Intent.ACTION_DELETE, Uri.fromParts("package", packageName, null))
     )
 
-    /** Where the user turns on "A11yTV app actions". */
+    /** Where the user turns on "a11yTV app actions". */
     fun openAccessibilitySettings(): Boolean = start(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
 
     /**
-     * Notification access for A11yTV. Google TV often hides this screen, so try the
+     * Notification access for a11yTV. Google TV often hides this screen, so try the
      * direct page, then the list, and report false if neither exists.
      */
     fun openNotificationAccessSettings(listener: android.content.ComponentName): Boolean =
@@ -106,7 +106,7 @@ class AppRepository(context: Context) {
     fun openVpnSettings(): Boolean =
         start(Intent(Settings.ACTION_VPN_SETTINGS)) || openNetworkSettings()
 
-    /** True when A11yTV is what the Home button opens. */
+    /** True when a11yTV is what the Home button opens. */
     fun isDefaultHome(): Boolean {
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
         val pm = appContext.packageManager

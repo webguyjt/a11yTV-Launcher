@@ -33,13 +33,13 @@
             android:stateNotNeeded="true"
             android:configChanges="keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|orientation|uiMode">
 
-            <!-- Shows A11yTV in the TV's own app list. -->
+            <!-- Shows a11yTV in the TV's own app list. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
 
-            <!-- Lets A11yTV act as the Home screen. -->
+            <!-- Lets a11yTV act as the Home screen. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.HOME" />

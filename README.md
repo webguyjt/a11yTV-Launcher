@@ -1,4 +1,4 @@
-# A11yTV
+# a11yTV Launcher
 
 An accessible home screen (launcher) for Google TV, built for the Google TV Streamer.
 Big, chunky tiles, high-contrast colour themes, text-only or text-and-image tiles,
@@ -7,7 +7,7 @@ and focus states you can see from across the room.
 ## What's in this scaffold
 
 ### First-time setup
-The first time A11yTV opens, a walkthrough runs, one step per screen:
+The first time a11yTV opens, a walkthrough runs, one step per screen:
 
 1. **Welcome** (with *Skip setup* to keep the defaults)
 2. **Colour theme**
@@ -16,7 +16,7 @@ The first time A11yTV opens, a walkthrough runs, one step per screen:
 5. **App tiles**: text/images, and image size where it applies
 6. **App actions**: turn on the accessibility service (Force stop, Clear cache/data)
 7. **Notifications**: Notification access, plus the ADB fallback
-8. **Home screen**: whether A11yTV is the Home app, a button to the TV's Home setting if it has one, and the ADB command if not
+8. **Home screen**: whether a11yTV is the Home app, a button to the TV's Home setting if it has one, and the ADB command if not
 9. **Done**, with a few reminders
 
 Choices apply straight away, so the walkthrough itself changes colour and size as you go.
@@ -26,14 +26,14 @@ Each step announces itself to TalkBack as a pane ("Step 3 of 7: Text size"), and
 starts on the current choice or the step's main button. All the reading on a step comes
 before its last button, since a TV can only scroll as far as the last thing you can focus.
 
-**Run setup again** is at the bottom of A11yTV settings.
+**Run setup again** is at the bottom of a11yTV settings.
 
 ### Home screen
 - **Clock and sections position**: Left, Right, Top or Bottom.
   - *Left/Right*: the apps are a vertical list on the other side.
   - *Top/Bottom*: the apps get the full width. Next to the clock is one slim row of icon
     buttons, each opening its own menu: **bell** (notifications, with the count shown),
-    **gear** (TV settings, A11yTV settings), **Wi-Fi** (status and network settings) and
+    **gear** (TV settings, a11yTV settings), **Wi-Fi** (status and network settings) and
     **lock** (VPN status and VPN settings). The Wi-Fi and lock icons change with the state.
     Each button's spoken name includes its state ("Notifications, 3", "VPN off").
     Arrange apps in:
@@ -56,30 +56,30 @@ before its last button, since a TV can only scroll as far as the last thing you 
   All start closed, and close again when you press Home:
   - **Notifications (n)**: the newest few, then "All notifications (n)". OK opens one;
     hold OK for Open / Dismiss.
-  - **Settings**: **TV settings** (the Google TV Settings app) and **A11yTV settings**.
+  - **Settings**: **TV settings** (the Google TV Settings app) and **a11yTV settings**.
   - **Internet**: Wi-Fi/Ethernet and VPN status. While closed, its heading shows a short
     summary ("Wi-Fi connected, VPN on").
 - **Time and date** can each be shown or hidden.
 
 ### Long-press OK on an app
-Opens a menu with any of these, in any order (set under **Long-press menu** in A11yTV settings):
+Opens a menu with any of these, in any order (set under **Long-press menu** in a11yTV settings):
 
 | Option | What it does |
 |---|---|
 | Open | Launches the app |
-| Rename | Changes the name A11yTV shows. You can switch back to the original name from the same dialog |
+| Rename | Changes the name a11yTV shows. You can switch back to the original name from the same dialog |
 | Move | Move mode: Up/Down (or Left/Right in rows) moves the app within its group, OK or Back drops it |
 | Move to group | Pick a group, or create a new one on the spot |
 | App info | The system App info screen |
 | Force stop | Stops the app (see *App actions* below) |
 | Clear cache | Clears the app's cache (see *App actions*) |
-| Clear data | Clears everything the app has saved. A11yTV asks you to confirm first, with focus starting on Cancel |
+| Clear data | Clears everything the app has saved. a11yTV asks you to confirm first, with focus starting on Cancel |
 | Notifications | The app's notification settings (falls back to App info if the TV has no such screen) |
 | Uninstall | The system uninstall prompt. Hidden for built-in apps, which can't be removed |
 
 ### App actions (Force stop, Clear cache, Clear data)
-Android only lets system apps do these directly. A11yTV includes an accessibility service,
-**A11yTV app actions**, that does them on the App info screen for you: it opens App info,
+Android only lets system apps do these directly. a11yTV includes an accessibility service,
+**a11yTV app actions**, that does them on the App info screen for you: it opens App info,
 presses the button, presses OK on the confirmation, then goes Home. A toast (which TalkBack
 reads) says what happened, for example "Stopped Movies." or "Movies isn't running, so there
 was nothing to stop."
@@ -92,8 +92,8 @@ was nothing to stop."
   App info and says so, and you can finish by hand.
 - If the service is off, these options still open App info, with a toast saying what to press.
 
-Turn it on in **TV settings → System → Accessibility → A11yTV app actions**, or with the
-**Open Accessibility settings** button in A11yTV settings. Over ADB (this *replaces* the list
+Turn it on in **TV settings → System → Accessibility → a11yTV app actions**, or with the
+**Open Accessibility settings** button in a11yTV settings. Over ADB (this *replaces* the list
 of enabled services, so include TalkBack if you use it):
 
 ```
@@ -102,11 +102,11 @@ adb shell settings put secure enabled_accessibility_services com.shiftout.a11ytv
 
 The Settings menu path can differ between Google TV versions.
 
-### A11yTV settings
+### a11yTV settings
 Each section is an open-and-close heading, and they all start closed every time settings
 opens. Focus lands on the first heading, so one OK opens it. A closed heading shows a
 one-line summary of its current state (for example "Clock on the right, apps in a list"
-or "A11yTV app actions is off"), so you can often check a setting without opening anything.
+or "a11yTV app actions is off"), so you can often check a setting without opening anything.
 Screen readers hear each heading as expanded or collapsed.
 
 - Layout: Clock and sections position; for Top/Bottom, Arrange apps in (Columns/Rows) and the count; Show time, Show date
@@ -116,12 +116,12 @@ Screen readers hear each heading as expanded or collapsed.
   of 2+ columns or rows size tiles to fit), Text size (Small, Medium, Large, Larger, Largest)
 - Groups: add, rename, show or hide each name, start collapsed, move up/down, delete (apps are kept)
 - Long-press menu: turn each option on or off, and move it up or down
-- App actions: shows whether A11yTV app actions is on, with a button to Accessibility settings
+- App actions: shows whether a11yTV app actions is on, with a button to Accessibility settings
 - Notifications: show or hide the area, whether Notification access is on, and a button to turn it on
 
 ### Notification access
-A11yTV reads notifications with a notification listener, **A11yTV notifications**. Turn it on
-with **Open Notification access** in A11yTV settings. Many Google TV builds hide the
+a11yTV reads notifications with a notification listener, **a11yTV notifications**. Turn it on
+with **Open Notification access** in a11yTV settings. Many Google TV builds hide the
 Notification access screen; if the button says so, grant it over ADB instead:
 
 ```
@@ -133,7 +133,7 @@ small JSON document, so they're easy to back up or migrate later.
 
 ## App icon and store images
 
-The logo is concept 1, "Focus": a white app tile inside A11yTV's thick yellow focus ring,
+The logo is concept 1, "Focus": a white app tile inside a11yTV's thick yellow focus ring,
 on a TV stand. The name is set in Atkinson Hyperlegible, a typeface designed for low-vision
 readers.
 
@@ -206,7 +206,7 @@ theme is showing today; picking any fixed theme turns Seasonal off. The date rul
 
 ## Build and run
 
-1. Open the `A11yTV` folder in Android Studio (Ladybug or newer). It will sync
+1. Open the `a11yTV` folder in Android Studio (Ladybug or newer). It will sync
    using `gradle/wrapper/gradle-wrapper.properties`. If you want `./gradlew` on the
    command line, run `gradle wrapper` once to generate the scripts.
 2. On the Streamer: **Settings → System → About**, then press OK on *Android TV OS build*
@@ -215,13 +215,13 @@ theme is showing today; picking any fixed theme turns Seasonal off. The date rul
 3. Connect: `adb connect <streamer-ip>:5555` (or pair with Wireless debugging).
 4. Run the `app` configuration from Android Studio.
 
-A11yTV will show up in the TV's app list right away. Making it the actual Home
+a11yTV will show up in the TV's app list right away. Making it the actual Home
 screen is a separate step, below.
 
 > Dependency versions in `gradle/libs.versions.toml` are known-good but not the
 > newest. Let Android Studio's upgrade assistant bump them.
 
-## Making A11yTV the Home screen
+## Making a11yTV the Home screen
 
 Google TV doesn't offer a "default home app" picker, so pick one of these:
 
@@ -239,7 +239,7 @@ Some Google TV builds ignore this or reset it after an update.
 adb shell pm disable-user --user 0 com.google.android.apps.tv.launcherx
 ```
 
-The Home button will then go to A11yTV. You lose Google TV home features (the
+The Home button will then go to a11yTV. You lose Google TV home features (the
 recommendations rows and the profile switcher). To undo:
 
 ```

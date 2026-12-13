@@ -66,7 +66,7 @@ fun Clock(modifier: Modifier = Modifier, alignEnd: Boolean = true) {
         spokenDate.takeIf { settings.showDate },
     ).joinToString(", ")
 
-    // Both hidden in A11yTV settings: no clock at all.
+    // Both hidden in a11yTV settings: no clock at all.
     if (!settings.showTime && !settings.showDate) return
 
     Column(

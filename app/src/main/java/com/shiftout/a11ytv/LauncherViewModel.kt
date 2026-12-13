@@ -133,14 +133,14 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     private fun currentGroups(): List<ResolvedGroup> =
         layout.value?.let { resolve(_apps.value, it) } ?: emptyList()
 
-    /** Whether "A11yTV app actions" is turned on. Re-checked every time A11yTV comes back to the front. */
+    /** Whether "a11yTV app actions" is turned on. Re-checked every time a11yTV comes back to the front. */
     private val _automationEnabled = MutableStateFlow(false)
     val automationEnabled: StateFlow<Boolean> = _automationEnabled.asStateFlow()
 
     // ---- Notifications
     val notifications: StateFlow<List<TvNotification>> = NotificationCenter.items
 
-    /** Whether A11yTV has Notification access. Re-checked whenever A11yTV comes back to the front. */
+    /** Whether a11yTV has Notification access. Re-checked whenever a11yTV comes back to the front. */
     private val _notificationAccess = MutableStateFlow(false)
     val notificationAccess: StateFlow<Boolean> = _notificationAccess.asStateFlow()
 
@@ -156,13 +156,13 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         if (!appRepository.openNotificationAccessSettings(NotificationCenter.listenerComponent(context))) {
             Toast.makeText(
                 context,
-                "This TV doesn't show the Notification access screen. It can be turned on over ADB; see the A11yTV README.",
+                "This TV doesn't show the Notification access screen. It can be turned on over ADB; see the a11yTV README.",
                 Toast.LENGTH_LONG,
             ).show()
         }
     }
 
-    /** Whether A11yTV is the Home app. Re-checked whenever A11yTV comes back to the front. */
+    /** Whether a11yTV is the Home app. Re-checked whenever a11yTV comes back to the front. */
     private val _isDefaultHome = MutableStateFlow(false)
     val isDefaultHome: StateFlow<Boolean> = _isDefaultHome.asStateFlow()
 
@@ -222,7 +222,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     /**
      * Android only lets system apps force stop or clear another app directly. With
-     * "A11yTV app actions" on, the service presses the button on App info for us.
+     * "a11yTV app actions" on, the service presses the button on App info for us.
      * Without it, App info still opens, and a toast (read by TalkBack, shown over App
      * info) says what to press and how to automate it.
      */
@@ -239,7 +239,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         if (!automated) {
             Toast.makeText(
                 context,
-                "Choose ${action.label} on this screen. To have A11yTV do it for you, turn on A11yTV app actions in A11yTV settings.",
+                "Choose ${action.label} on this screen. To have a11yTV do it for you, turn on a11yTV app actions in a11yTV settings.",
                 Toast.LENGTH_LONG,
             ).show()
         }

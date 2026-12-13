@@ -10,9 +10,9 @@ import android.provider.Settings
 import com.shiftout.a11ytv.data.AppAction
 
 /**
- * Hand-off between A11yTV and [AppActionService].
+ * Hand-off between a11yTV and [AppActionService].
  *
- * A11yTV registers a [Job] and then opens the app's App info screen. The service only
+ * a11yTV registers a [Job] and then opens the app's App info screen. The service only
  * acts while a job is pending, only in the Settings app that handles App info, and gives
  * up after [TIMEOUT_MS]. Everything runs on the main thread.
  */
@@ -61,7 +61,7 @@ object AppActionAutomation {
     fun isSupported(action: AppAction) =
         action == AppAction.FORCE_STOP || action == AppAction.CLEAR_CACHE || action == AppAction.CLEAR_DATA
 
-    /** Whether the user has turned on "A11yTV app actions" in Accessibility settings. */
+    /** Whether the user has turned on "a11yTV app actions" in Accessibility settings. */
     fun isServiceEnabled(context: Context): Boolean {
         val enabled = Settings.Secure.getString(
             context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,

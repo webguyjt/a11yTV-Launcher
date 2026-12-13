@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">A11yTV</string>
-    <string name="automation_service_label">A11yTV app actions</string>
-    <string name="automation_service_description">Lets A11yTV force stop apps and clear their cache or data from the long-press menu. It only acts on the TV\'s App info screen, and only right after you choose one of those options in A11yTV. It doesn\'t read or collect anything else.</string>
-    <string name="notification_service_label">A11yTV notifications</string>
+    <string name="app_name">a11yTV Launcher</string>
+    <string name="automation_service_label">a11yTV app actions</string>
+    <string name="automation_service_description">Lets a11yTV force stop apps and clear their cache or data from the long-press menu. It only acts on the TV\'s App info screen, and only right after you choose one of those options in a11yTV. It doesn\'t read or collect anything else.</string>
+    <string name="notification_service_label">a11yTV notifications</string>
 </resources>

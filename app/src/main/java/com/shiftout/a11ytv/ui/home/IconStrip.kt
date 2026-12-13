@@ -97,7 +97,7 @@ private fun StripIconButton(
     }
 }
 
-/** Gear: TV settings and A11yTV settings. */
+/** Gear: TV settings and a11yTV settings. */
 @Composable
 fun SettingsMenuDialog(info: InfoPanelUi, onClose: () -> Unit) {
     val first = rememberInitialFocus()

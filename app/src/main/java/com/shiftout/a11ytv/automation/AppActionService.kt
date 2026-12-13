@@ -9,10 +9,10 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
 
 /**
- * "A11yTV app actions". Finishes a pending [AppActionAutomation.Job] on the App info screen:
+ * "a11yTV app actions". Finishes a pending [AppActionAutomation.Job] on the App info screen:
  *  1. press the action (Force stop / Clear cache / Clear data), scrolling down if needed
  *  2. press OK on the confirmation
- *  3. go Home (back to A11yTV, when it's the Home app)
+ *  3. go Home (back to a11yTV, when it's the Home app)
  *
  * The outcome is shown as a toast, which TalkBack reads out. With no job pending, this
  * service does nothing at all.

@@ -27,7 +27,7 @@ import com.shiftout.a11ytv.ui.components.rememberInitialFocus
 import com.shiftout.a11ytv.ui.theme.LocalLauncherSettings
 
 /**
- * The long-press menu. Shows the actions turned on in A11yTV settings, in that order.
+ * The long-press menu. Shows the actions turned on in a11yTV settings, in that order.
  * Uninstall is left out for built-in apps, which can't be removed.
  */
 @Composable
@@ -47,7 +47,7 @@ fun AppMenuDialog(
         if (actions.isEmpty()) {
             val settings = LocalLauncherSettings.current
             Text(
-                "No options are turned on. Choose them under Long-press menu in A11yTV settings.",
+                "No options are turned on. Choose them under Long-press menu in a11yTV settings.",
                 color = settings.palette.onTile,
                 fontSize = settings.textSize.body,
                 modifier = Modifier.padding(10.dp),

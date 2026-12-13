@@ -136,7 +136,7 @@ fun HomeScreen(
     var showAllNotifications by remember { mutableStateOf(false) }
     var stripMenu by remember { mutableStateOf<StripMenu?>(null) }
 
-    // Show apps by the name A11yTV uses (including renames) in notifications too.
+    // Show apps by the name a11yTV uses (including renames) in notifications too.
     val labelByPackage = remember(groups) {
         groups.flatMap { it.apps }.associate { it.app.packageName to it.label }
     }
@@ -262,7 +262,7 @@ fun HomeScreen(
                     AppAction.RENAME -> renameFor = app
                     AppAction.MOVE -> movingKey = app.key
                     AppAction.MOVE_TO_GROUP -> pickGroupFor = app
-                    // A11yTV app actions skips the system's own confirmation, so ask here.
+                    // a11yTV app actions skips the system's own confirmation, so ask here.
                     AppAction.CLEAR_DATA -> clearDataFor = app
                     else -> actions.perform(action, app)
                 }

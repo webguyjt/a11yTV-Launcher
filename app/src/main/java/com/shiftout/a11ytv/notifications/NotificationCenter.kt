@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** One notification as A11yTV shows it. */
+/** One notification as a11yTV shows it. */
 data class TvNotification(
     val key: String,
     val packageName: String,

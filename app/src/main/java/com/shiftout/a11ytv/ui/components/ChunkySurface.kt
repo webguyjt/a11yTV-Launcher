@@ -28,7 +28,7 @@ private val RingWidth = 6.dp
 private val RingGap = 4.dp
 
 /**
- * The one focusable building block used everywhere in A11yTV.
+ * The one focusable building block used everywhere in a11yTV.
  *
  * Focus is shown three ways at once, so it never depends on colour alone:
  *  1. A thick ring drawn *outside* the tile, on the background colour, with a gap.
