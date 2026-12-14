@@ -9,7 +9,9 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
 
 /**
- * "a11yTV app actions". Finishes a pending [AppActionAutomation.Job] on the App info screen:
+ * "a11yTV app actions". Two jobs:
+ *  - Home button: when Google TV's own home screen appears, opens a11yTV instead ([HomeButton]).
+ *  - App actions: finishes a pending [AppActionAutomation.Job] on the App info screen:
  *  1. press the action (Force stop / Clear cache / Clear data), scrolling down if needed
  *  2. press OK on the confirmation
  *  3. go Home (back to a11yTV, when it's the Home app)
@@ -22,6 +24,9 @@ class AppActionService : AccessibilityService() {
     private val handler = Handler(Looper.getMainLooper())
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (event?.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+            HomeButton.onWindowShown(this, event.packageName?.toString())
+        }
         val job = AppActionAutomation.current ?: return
         if (event?.packageName?.toString() != job.settingsPackage) return
         step(job)

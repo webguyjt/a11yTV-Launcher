@@ -223,37 +223,32 @@ screen is a separate step, below.
 
 ## Making a11yTV the Home screen
 
-Google TV doesn't offer a "default home app" picker, so pick one of these:
+Google TV ignores the "default Home app" setting: the remote's Home button always opens
+Google TV's own home screen, even after `set-home-activity`. So a11yTV does what other TV
+launchers do.
 
-**Option A: set the home activity (try this first, and it's reversible)**
+**Recommended: let a11yTV take over the Home button (no computer needed)**
 
-```
-adb shell cmd package set-home-activity com.shiftout.a11ytv/.MainActivity
-```
+Turn on **a11yTV app actions** in the TV's Accessibility settings (setup walks you through
+it). When Google TV's home screen appears, a11yTV opens on top of it straight away. You may
+see Google TV's home for a split second first. Turn it off any time under
+a11yTV settings → Home button.
 
-Some Google TV builds ignore this or reset it after an update.
+If the switch keeps turning itself off, see Troubleshooting: APKs installed from a file
+are blocked from accessibility until you allow it.
 
-**Option B: disable the stock launcher (most reliable)**
+**Alternative: disable Google TV's home screen (needs ADB)**
 
 ```
 adb shell pm disable-user --user 0 com.google.android.apps.tv.launcherx
 ```
 
-The Home button will then go to a11yTV. You lose Google TV home features (the
-recommendations rows and the profile switcher). To undo:
+No flash of Google TV first, but you lose Google TV home features (the recommendation
+rows and the profile switcher), and system updates sometimes turn it back on. To undo:
 
 ```
 adb shell pm enable com.google.android.apps.tv.launcherx
 ```
-
-Google TV system updates can sometimes re-enable the stock launcher. If Home
-suddenly goes back to Google TV, run the command again.
-
-**Option C: Accessibility-service Home override (not built yet)**
-
-This is how Play Store launchers like Projectivy do it without ADB. It's fragile
-across Google TV updates and needs careful wording for the accessibility-permission
-prompt. It's a good candidate for a later version.
 
 ## Troubleshooting
 
@@ -281,7 +276,7 @@ adb shell cmd notification allow_listener com.shiftout.a11ytv/com.shiftout.a11yt
 (The first command replaces any other accessibility services that are on. Check
 `adb shell settings get secure enabled_accessibility_services` first and join them with `:`.)
 
-### a11yTV closes straight away, or pressing Home does nothing
+### a11yTV closes straight away
 Google TV doesn't show crash messages. From 0.1.1, a11yTV shows its own "a11yTV Launcher
 stopped" screen with the error details. Take a photo of it. You can also get the log over ADB:
 

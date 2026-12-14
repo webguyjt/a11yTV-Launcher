@@ -4,6 +4,7 @@ import android.app.Application
 import android.widget.Toast
 import java.time.LocalDate
 import com.shiftout.a11ytv.automation.AppActionAutomation
+import com.shiftout.a11ytv.automation.HomeButton
 import com.shiftout.a11ytv.notifications.NotificationCenter
 import com.shiftout.a11ytv.notifications.TvNotification
 import androidx.lifecycle.AndroidViewModel
@@ -163,6 +164,15 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     /** Whether a11yTV is the Home app. Re-checked whenever a11yTV comes back to the front. */
+    private val _homeTakeover = MutableStateFlow(HomeButton.isEnabled(application))
+    /** Whether "Home button opens a11yTV" is on (it also needs a11yTV app actions). */
+    val homeTakeover: StateFlow<Boolean> = _homeTakeover.asStateFlow()
+    fun setHomeTakeover(on: Boolean) {
+        HomeButton.setEnabled(getApplication(), on)
+        _homeTakeover.value = on
+    }
+
+    /** True when the Home button reaches a11yTV with no help: it's the Home app and no stock home screen is on. */
     private val _isDefaultHome = MutableStateFlow(false)
     val isDefaultHome: StateFlow<Boolean> = _isDefaultHome.asStateFlow()
 
@@ -179,7 +189,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     fun setOnboardingDone(value: Boolean) = viewModelScope.launch { settingsRepository.setOnboardingDone(value) }
 
     fun refreshApps() {
-        _isDefaultHome.value = appRepository.isDefaultHome()
+        _isDefaultHome.value = appRepository.isDefaultHome() && !HomeButton.stockLauncherActive(getApplication())
         _automationEnabled.value = AppActionAutomation.isServiceEnabled(getApplication<Application>())
         _notificationAccess.value = NotificationCenter.isAccessGranted(getApplication<Application>())
         viewModelScope.launch {

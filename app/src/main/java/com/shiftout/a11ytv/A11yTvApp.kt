@@ -38,6 +38,7 @@ fun A11yTvApp(viewModel: LauncherViewModel) {
     val notificationAccess by viewModel.notificationAccess.collectAsStateWithLifecycle()
     val infoExpanded by viewModel.infoExpanded.collectAsStateWithLifecycle()
     val isDefaultHome by viewModel.isDefaultHome.collectAsStateWithLifecycle()
+    val homeTakeover by viewModel.homeTakeover.collectAsStateWithLifecycle()
 
     // Hoisted so scroll position and the last focused app survive a trip to Settings.
     val listState = rememberLazyListState()
@@ -85,6 +86,7 @@ fun A11yTvApp(viewModel: LauncherViewModel) {
             onToggleMenu = viewModel::toggleMenu,
             onMoveMenu = viewModel::moveMenu,
             onOpenAccessibilitySettings = viewModel::openAccessibilitySettings,
+            onHomeTakeover = viewModel::setHomeTakeover,
             onShowNotifications = { viewModel.setShowNotifications(it) },
             onShowTime = { viewModel.setShowTime(it) },
             onShowDate = { viewModel.setShowDate(it) },
@@ -114,6 +116,7 @@ fun A11yTvApp(viewModel: LauncherViewModel) {
                     automationEnabled = automationEnabled,
                     notificationAccess = notificationAccess,
                     isDefaultHome = isDefaultHome,
+                    homeTakeover = homeTakeover,
                 ),
                 actions = OnboardingActions(
                     settings = settingsActions,
@@ -150,6 +153,7 @@ fun A11yTvApp(viewModel: LauncherViewModel) {
                     settings = current,
                     layout = currentLayout,
                     automationEnabled = automationEnabled,
+                    homeTakeover = homeTakeover,
                     notificationAccess = notificationAccess,
                     actions = settingsActions,
                 )

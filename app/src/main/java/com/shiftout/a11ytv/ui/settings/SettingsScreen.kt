@@ -81,6 +81,7 @@ class SettingsActions(
     val onToggleMenu: (AppAction) -> Unit,
     val onMoveMenu: (AppAction, Int) -> Unit,
     val onOpenAccessibilitySettings: () -> Unit,
+    val onHomeTakeover: (Boolean) -> Unit,
     val onShowNotifications: (Boolean) -> Unit,
     val onShowTime: (Boolean) -> Unit,
     val onShowDate: (Boolean) -> Unit,
@@ -95,6 +96,7 @@ private enum class SettingsSection(val title: String) {
     LOOK("Look"),
     GROUPS("Groups"),
     MENU("Long-press menu"),
+    HOME_BUTTON("Home button"),
     APP_ACTIONS("App actions"),
     NOTIFICATIONS("Notifications"),
     SETUP("Setup"),
@@ -105,6 +107,7 @@ fun SettingsScreen(
     settings: LauncherSettings,
     layout: HomeLayout,
     automationEnabled: Boolean,
+    homeTakeover: Boolean,
     notificationAccess: Boolean,
     actions: SettingsActions,
 ) {
@@ -140,6 +143,11 @@ fun SettingsScreen(
         }
         SettingsSection.GROUPS -> layout.groups.size.let { if (it == 1) "1 group" else "$it groups" }
         SettingsSection.MENU -> "${layout.menu.count { it.enabled }} of ${layout.menu.size} options shown"
+        SettingsSection.HOME_BUTTON -> when {
+            !homeTakeover -> "Opens Google TV"
+            automationEnabled -> "Opens a11yTV"
+            else -> "Needs a11yTV app actions turned on"
+        }
         SettingsSection.APP_ACTIONS -> if (automationEnabled) "a11yTV app actions is on" else "a11yTV app actions is off"
         SettingsSection.NOTIFICATIONS -> when {
             !settings.showNotifications -> "Hidden from the home screen"
@@ -359,6 +367,30 @@ fun SettingsScreen(
                         onToggle = { actions.onToggleMenu(entry.action) },
                         onMove = { actions.onMoveMenu(entry.action, it) },
                     )
+                }
+            }
+            // ---- Home button
+            sectionHeader(SettingsSection.HOME_BUTTON)
+            if (SettingsSection.HOME_BUTTON in open) {
+                item {
+                    ToggleButton(
+                        "Home button opens a11yTV",
+                        checked = homeTakeover,
+                        onToggle = { actions.onHomeTakeover(!homeTakeover) },
+                    )
+                }
+                item {
+                    HelpText(
+                        when {
+                            !homeTakeover -> "Off: the Home button opens Google TV's own home screen."
+                            automationEnabled -> "On: when Google TV's home screen opens, a11yTV opens on top of it straight away."
+                            else -> "This needs a11yTV app actions, which is off. Turn it on in Accessibility settings."
+                        },
+                        settings,
+                    )
+                }
+                if (homeTakeover && !automationEnabled) {
+                    item { TextButton("Open Accessibility settings", onClick = actions.onOpenAccessibilitySettings) }
                 }
             }
             // ---- App actions

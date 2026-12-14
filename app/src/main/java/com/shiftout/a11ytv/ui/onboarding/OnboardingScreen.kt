@@ -62,9 +62,9 @@ private enum class Step(val title: String) {
     TEXT_SIZE("Text size"),
     LAYOUT("Layout"),
     APP_TILES("App tiles"),
-    APP_ACTIONS("App actions"),
+    APP_ACTIONS("a11yTV app actions"),
     NOTIFICATIONS("Notifications"),
-    HOME("Make a11yTV your Home screen"),
+    HOME("The Home button"),
     DONE("You're all set"),
 }
 
@@ -73,7 +73,11 @@ class OnboardingStatus(
     val automationEnabled: Boolean,
     val notificationAccess: Boolean,
     val isDefaultHome: Boolean,
-)
+    val homeTakeover: Boolean,
+) {
+    /** The remote's Home button opens a11yTV. */
+    val homeReady: Boolean get() = isDefaultHome || (automationEnabled && homeTakeover)
+}
 
 class OnboardingActions(
     val settings: SettingsActions,
@@ -113,7 +117,7 @@ fun OnboardingScreen(
         val granted = when (step) {
             Step.APP_ACTIONS -> status.automationEnabled
             Step.NOTIFICATIONS -> status.notificationAccess
-            Step.HOME -> status.isDefaultHome
+            Step.HOME -> status.homeReady
             else -> null
         }
         // Where focus starts: the main button for steps with nothing to choose (or that are already done).
@@ -301,8 +305,8 @@ private fun ColumnScope.StepContent(
         // focus moves, so text after the last button could never be scrolled into view.
         Step.APP_ACTIONS -> {
             HelpText(
-                "To let a11yTV force stop apps and clear their cache or data, turn on " +
-                    "a11yTV app actions in the TV's Accessibility settings. It only acts when you pick one of those options.",
+                "Turn on a11yTV app actions in the TV's Accessibility settings. It makes the remote's " +
+                    "Home button open a11yTV, and lets a11yTV force stop apps and clear their cache or data for you.",
                 settings,
             )
             StatusLine(status.automationEnabled, "a11yTV app actions is on", "a11yTV app actions is off", settings)
@@ -333,15 +337,21 @@ private fun ColumnScope.StepContent(
 
         Step.HOME -> {
             // Kept short so it all fits without scrolling (the heading already says what this is).
-            StatusLine(status.isDefaultHome, "a11yTV is your Home screen", "a11yTV isn't your Home screen yet", settings)
-            if (!status.isDefaultHome) {
-                HelpText(
-                    "Most Google TV models don't have a Home setting. If the button below doesn't work, " +
-                        "run this once from a computer connected to the TV (see the README):",
-                    settings,
-                )
-                CodeText("adb shell cmd package set-home-activity com.shiftout.a11ytv/.MainActivity", settings)
-                TextButton("Open Home app settings", onClick = actions.onOpenHomeSettings, modifier = focusMod)
+            StatusLine(status.homeReady, "The Home button opens a11yTV", "The Home button still opens Google TV", settings)
+            when {
+                status.homeReady -> Unit
+                !status.automationEnabled -> {
+                    HelpText(
+                        "Google TV keeps the Home button for its own home screen. a11yTV takes it back using " +
+                            "a11yTV app actions. Turn it on, then press Back to return here.",
+                        settings,
+                    )
+                    TextButton("Open Accessibility settings", onClick = a.onOpenAccessibilitySettings, modifier = focusMod)
+                }
+                else -> {
+                    HelpText("a11yTV app actions is on, but Home button takeover is off.", settings)
+                    TextButton("Make the Home button open a11yTV", onClick = { a.onHomeTakeover(true) }, modifier = focusMod)
+                }
             }
         }
 
