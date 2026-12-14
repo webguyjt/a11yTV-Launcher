@@ -255,6 +255,47 @@ This is how Play Store launchers like Projectivy do it without ADB. It's fragile
 across Google TV updates and needs careful wording for the accessibility-permission
 prompt. It's a good candidate for a later version.
 
+## Troubleshooting
+
+### The a11yTV app actions or Notification access switch turns itself back off
+Android 13 and later block these for apps installed from an APK file (Send Files to TV, a
+file manager, a browser download). Google TV shows no message about it; the switch just flips
+back off. Fix it either way:
+
+- Install with ADB instead: `adb install -r a11yTV-Launcher-debug.apk`. Apps installed over
+  ADB or from the Play Store aren't restricted.
+- Or allow it for the copy you already have, then turn the switch on again:
+
+```
+adb shell appops set com.shiftout.a11ytv ACCESS_RESTRICTED_SETTINGS allow
+```
+
+Or turn both on directly from ADB:
+
+```
+adb shell settings put secure enabled_accessibility_services com.shiftout.a11ytv/com.shiftout.a11ytv.automation.AppActionService
+adb shell settings put secure accessibility_enabled 1
+adb shell cmd notification allow_listener com.shiftout.a11ytv/com.shiftout.a11ytv.notifications.NotificationService
+```
+
+(The first command replaces any other accessibility services that are on. Check
+`adb shell settings get secure enabled_accessibility_services` first and join them with `:`.)
+
+### a11yTV closes straight away, or pressing Home does nothing
+Google TV doesn't show crash messages. From 0.1.1, a11yTV shows its own "a11yTV Launcher
+stopped" screen with the error details. Take a photo of it. You can also get the log over ADB:
+
+```
+adb logcat -b crash -d
+```
+
+If you disabled the Google TV home screen and a11yTV keeps crashing, turn Google TV's home
+back on until it's fixed:
+
+```
+adb shell pm enable com.google.android.apps.tv.launcherx
+```
+
 ## Next steps worth considering
 
 - TalkBack pass on the real device (focus order, announcements, merged labels)
